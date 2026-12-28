@@ -1,0 +1,2266 @@
+/* ==========================================================================
+   KK LIMO — Rudolf Nemec (Kežmarok)
+   Ashade Luxury Black & Metallic Gold Design System (1:1 luxlimo.sk Style)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+:root {
+  --bg-black: #000000;
+  --bg-surface: #17171b;
+  --bg-surface-elevated: #1e1e24;
+  --bg-spotlight: #28282e;
+  --gold: #d4af37;
+  --gold-light: #e7c75a;
+  --gold-dim: rgba(212, 175, 55, 0.28);
+  --white: #ffffff;
+  --text-body: #8e8e93;
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --text-subtle: rgba(255, 255, 255, 0.65);
+  --hairline: rgba(255, 255, 255, 0.15);
+  --font-display: 'Roboto Condensed', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --header-pad-x: 50px;
+  --header-pad-y: 38px;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-black);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-black);
+  color: var(--text-body);
+  overflow-x: hidden;
+  position: relative;
+}
+
+body.is-home {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Ashade Spotlight Gradient on Inner Pages */
+body.has-spotlight::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at left top, var(--bg-spotlight) 0%, var(--bg-black) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Page Load / Unload Transition Overlay */
+.ashade-page-transition {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  z-index: 9000;
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 0.55s var(--ease-luxury);
+}
+
+body.is-loaded .ashade-page-transition {
+  opacity: 0;
+}
+
+body.is-unloading .ashade-page-transition {
+  opacity: 1;
+  pointer-events: all;
+}
+
+a {
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--white);
+  text-transform: uppercase;
+  margin: 0 0 0.75em;
+  letter-spacing: 0.02em;
+}
+
+h1 { font-size: clamp(2.1rem, 1.4rem + 2.4vw, 3.6rem); line-height: 1.1; }
+h2 { font-size: clamp(1.75rem, 1.25rem + 1.8vw, 3rem); line-height: 1.14; }
+h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 2.1rem); line-height: 1.2; }
+h4 { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.5rem); line-height: 1.25; }
+
+.ashade-eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  margin-bottom: 0.45rem;
+}
+
+.ashade-eyebrow--gold {
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION (Desktop + Mobile)
+   ========================================================================== */
+.ashade-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  padding: var(--header-pad-y) var(--header-pad-x) 22px;
+  transition: background-color 0.35s ease, padding 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+body.has-scrolled .ashade-header {
+  background: rgba(0, 0, 0, 0.84);
+  backdrop-filter: blur(10px);
+  padding-top: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ashade-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ashade-logo {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(-14px);
+  transition: opacity 0.6s var(--ease-luxury), transform 0.6s var(--ease-luxury);
+}
+
+body.is-loaded .ashade-logo {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ashade-logo img {
+  width: 132px;
+  height: 58px;
+}
+
+.ashade-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.ashade-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.ashade-nav__item {
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.55s var(--ease-luxury), transform 0.55s var(--ease-luxury);
+}
+
+body.is-loaded .ashade-nav__item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.is-loaded .ashade-nav__item:nth-child(1) { transition-delay: 0.06s; }
+body.is-loaded .ashade-nav__item:nth-child(2) { transition-delay: 0.11s; }
+body.is-loaded .ashade-nav__item:nth-child(3) { transition-delay: 0.16s; }
+body.is-loaded .ashade-nav__item:nth-child(4) { transition-delay: 0.21s; }
+body.is-loaded .ashade-nav__item:nth-child(5) { transition-delay: 0.26s; }
+body.is-loaded .ashade-nav__item:nth-child(6) { transition-delay: 0.31s; }
+
+.ashade-nav__link {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 29px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  position: relative;
+  padding: 4px 0;
+}
+
+.ashade-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s var(--ease-luxury);
+}
+
+.ashade-nav__link:hover,
+.ashade-nav__link.is-active {
+  color: var(--white);
+}
+
+.ashade-nav__link:hover::after,
+.ashade-nav__link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.ashade-header-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border: 2px solid var(--gold);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.25s ease;
+}
+
+.ashade-header-call:hover {
+  border-color: var(--white);
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.ashade-header-call svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--gold);
+  flex-shrink: 0;
+}
+
+/* Mobile Hamburger Toggle (30x30px thin 3 white bars like luxlimo.sk) */
+.ashade-mobile-menu-button {
+  display: none;
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  z-index: 510;
+}
+
+.ashade-mobile-menu-button span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--white);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* ==========================================================================
+   FULLSCREEN MOBILE MENU OVERLAY (1:1 luxlimo.sk .ashade-mobile-menu)
+   ========================================================================== */
+.ashade-mobile-menu {
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000000;
+  color: var(--white);
+  z-index: 2000;
+  opacity: 0;
+  transition: opacity 0.3s ease, display 0.3s ease allow-discrete, overlay 0.3s ease allow-discrete;
+}
+
+.ashade-mobile-menu[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .ashade-mobile-menu[open] {
+    opacity: 0;
+  }
+}
+
+.ashade-mobile-menu::backdrop {
+  background: rgba(0, 0, 0, 0.96);
+}
+
+.ashade-mobile-menu__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 20px 24px 92px 40px;
+  overflow-y: auto;
+}
+
+.ashade-mobile-menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ashade-mobile-menu__close {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 0;
+  color: var(--white);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.ashade-mobile-menu__close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ashade-mobile-menu__list {
+  list-style: none;
+  margin: auto 0;
+  padding: 24px 0;
+}
+
+.ashade-mobile-menu__list li {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.28s var(--ease-luxury), transform 0.28s var(--ease-luxury);
+}
+
+.ashade-mobile-menu[open].is-menu-ready .ashade-mobile-menu__list li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ashade-mobile-menu[open].is-menu-ready .ashade-mobile-menu__list li:nth-child(1) { transition-delay: 0.06s; }
+.ashade-mobile-menu[open].is-menu-ready .ashade-mobile-menu__list li:nth-child(2) { transition-delay: 0.12s; }
+.ashade-mobile-menu[open].is-menu-ready .ashade-mobile-menu__list li:nth-child(3) { transition-delay: 0.18s; }
+.ashade-mobile-menu[open].is-menu-ready .ashade-mobile-menu__list li:nth-child(4) { transition-delay: 0.24s; }
+.ashade-mobile-menu[open].is-menu-ready .ashade-mobile-menu__list li:nth-child(5) { transition-delay: 0.30s; }
+.ashade-mobile-menu[open].is-menu-ready .ashade-mobile-menu__list li:nth-child(6) { transition-delay: 0.36s; }
+
+.ashade-mobile-menu__link {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  padding-bottom: 18px;
+}
+
+.ashade-mobile-menu__link:hover,
+.ashade-mobile-menu__link.is-active {
+  color: var(--white);
+}
+
+.ashade-mobile-menu__cta .ashade-btn {
+  padding: 12px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   HOMEPAGE KEN BURNS HERO & VERTICAL RAILS (1:1 luxlimo.sk)
+   ========================================================================== */
+.ashade-home-background {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #000000;
+}
+
+.ashade-home-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.2) 38%, rgba(0, 0, 0, 0.58) 100%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.44), rgba(100, 92, 12, 0.24));
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ashade-kenburns {
+  position: absolute;
+  inset: 0;
+  opacity: 0.78;
+}
+
+.ashade-kenburns__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.1s ease-in-out;
+  will-change: opacity;
+}
+
+.ashade-kenburns__slide.is-active {
+  opacity: 1;
+}
+
+.ashade-kenburns__slide picture,
+.ashade-kenburns__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 55%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ashade-kenburns__slide img {
+    transform: scale(1);
+    transition: transform 6.2s linear;
+  }
+  .ashade-kenburns__slide.is-active img {
+    transform: scale(1.11);
+  }
+  .ashade-kenburns.is-paused .ashade-kenburns__slide img {
+    transition: none;
+  }
+}
+
+@media (orientation: portrait) {
+  .ashade-kenburns__slide img {
+    object-position: 68% 54%;
+  }
+  .ashade-kenburns__slide[data-portrait-center="center"] img {
+    object-position: 50% 52%;
+  }
+}
+
+/* Visually subtle SEO H1 + Quick Call Bar on Homepage without cluttering Ashade minimal rails */
+.ashade-home-stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100dvh;
+  display: block;
+}
+
+/* Two Full-Height Vertical Guide Hairlines & 90° CCW Links (exact luxlimo.sk system) */
+.ashade-home-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--hairline);
+  z-index: 12;
+}
+
+.ashade-home-rail--left {
+  left: calc(33.333% - 21px);
+}
+
+.ashade-home-rail--right {
+  left: calc(66.666% - 21px);
+}
+
+.ashade-home-link-wrap {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  transform-origin: center center;
+  white-space: nowrap;
+}
+
+.ashade-home-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  padding: 10px 16px;
+}
+
+.ashade-home-link__eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 2px;
+  transition: color 0.3s ease;
+}
+
+.ashade-home-link__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.35rem, 1.8rem + 2vw, 3.35rem);
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.54);
+  transition: color 0.3s ease, transform 0.35s var(--ease-luxury);
+}
+
+.ashade-home-link:hover .ashade-home-link__eyebrow {
+  color: var(--gold-light);
+}
+
+.ashade-home-link:hover .ashade-home-link__title {
+  color: var(--white);
+  transform: translateX(6px);
+}
+
+/* Subtle Home Bottom Action Cluster (Direct Call + Pause Slider + Brand H1) */
+.ashade-home-cta-bar {
+  position: fixed;
+  right: var(--header-pad-x);
+  bottom: 66px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ashade-home-h1 {
+  position: fixed;
+  left: var(--header-pad-x);
+  bottom: 72px;
+  z-index: 20;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.62);
+  text-transform: uppercase;
+  max-width: 340px;
+}
+
+.ashade-slider-toggle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.52);
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.ashade-slider-toggle:hover {
+  border-color: var(--gold);
+  color: var(--white);
+}
+
+/* Homepage Footer */
+.ashade-footer {
+  position: relative;
+  z-index: 20;
+  padding: 28px var(--header-pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+body.is-home .ashade-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-top: 16px;
+  padding-bottom: 20px;
+}
+
+.ashade-socials {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-left: 118px; /* clearance for bottom-left language switcher on desktop */
+}
+
+.ashade-socials a {
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.ashade-socials a:hover {
+  color: var(--gold);
+}
+
+.ashade-footer__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.ashade-footer__links a {
+  color: var(--text-muted);
+}
+
+.ashade-footer__links a:hover {
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   INNER PAGE LAYOUT — VERTICAL LEFT TITLE RAIL & RIGHT BACK-TO-TOP RAIL
+   ========================================================================== */
+.ashade-page-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-size: cover;
+  background-position: center;
+}
+
+.ashade-page-background::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.72), rgba(100, 90, 10, 0.25));
+}
+
+/* Left Vertical Rail (.ashade-page-title-wrap) */
+.ashade-page-title-wrap {
+  position: fixed;
+  top: 50%;
+  left: 68px;
+  z-index: 35;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  transform-origin: center center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ashade-page-title-wrap::before {
+  content: '';
+  position: fixed;
+  top: -50vh;
+  bottom: -50vh;
+  left: 50%;
+  width: 1px;
+  background: var(--hairline);
+  z-index: -1;
+}
+
+.ashade-page-title {
+  margin: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 54px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.46);
+  letter-spacing: 0.03em;
+}
+
+.ashade-page-title span {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.16em;
+  color: var(--white);
+  margin-bottom: 3px;
+}
+
+/* Mobile Horizontal Page Title (.ashade-mobile-title-wrap — 1:1 luxlimo.sk mobile) */
+.ashade-mobile-title-wrap {
+  display: none;
+  text-align: center;
+  margin: 0 0 34px;
+  padding-top: 10px;
+}
+
+.ashade-mobile-title-eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ashade-mobile-title-heading {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  padding-top: 8px;
+}
+
+/* Right Vertical Rail — Back to Top (.ashade-back-wrap) */
+.ashade-back-wrap {
+  position: fixed;
+  top: 50%;
+  right: 54px;
+  z-index: 35;
+  transform: translate(50%, -50%) rotate(-90deg);
+  transform-origin: center center;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+body.has-to-top .ashade-back-wrap {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ashade-back {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 10px 14px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-transform: uppercase;
+}
+
+.ashade-back__small {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ashade-back__main {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.05;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s ease;
+}
+
+.ashade-back:hover .ashade-back__main {
+  color: var(--gold);
+}
+
+/* Main Content Container on Inner Pages */
+.ashade-content-wrap {
+  position: relative;
+  z-index: 10;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 148px 135px 110px 155px;
+}
+
+.ashade-intro {
+  max-width: 760px;
+  margin: 0 auto 54px;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--text-body);
+}
+
+/* ==========================================================================
+   GOLD BUTTONS & CALL CTAs (Exact Ashade 50px 2px #d4af37 Zero-Radius Style)
+   ========================================================================== */
+.ashade-btn,
+button.ashade-btn,
+input[type="submit"].ashade-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 13px 34px;
+  border: 2px solid var(--gold);
+  border-radius: 0;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.25s ease;
+}
+
+.ashade-btn:hover {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--white);
+}
+
+.ashade-btn--gold {
+  background: var(--gold);
+  color: #000000;
+}
+
+.ashade-btn--gold:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: #000000;
+}
+
+.ashade-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.ashade-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Learn More Link with Animated Trailing Line (a.ashade-learn-more) */
+.ashade-learn-more {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.ashade-learn-more::after {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+  margin-left: 12px;
+  transition: margin-left 0.3s var(--ease-luxury), width 0.3s var(--ease-luxury), background-color 0.3s ease;
+}
+
+.ashade-learn-more:hover {
+  color: var(--gold-light);
+}
+
+.ashade-learn-more:hover::after {
+  margin-left: 20px;
+  width: 36px;
+  background: var(--white);
+}
+
+/* Price Badge ("Cena dohodou") */
+.kk-price-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--gold);
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--gold-light);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   SERVICE CARDS (.shadowcore-service-card — 2-col grid w/ overlapping circle)
+   ========================================================================== */
+.shadowcore-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 54px 38px;
+  margin-top: 30px;
+}
+
+.shadowcore-service-card {
+  position: relative;
+  padding-top: 32px;
+}
+
+.shadowcore-service-card__head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+  padding-left: 24px;
+  margin-bottom: -24px;
+}
+
+.shadowcore-service-card__image {
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  flex-shrink: 0;
+  background: #000;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.shadowcore-service-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-luxury);
+}
+
+.shadowcore-service-card:hover .shadowcore-service-card__image img {
+  transform: scale(1.09);
+}
+
+.shadowcore-service-card__title-wrap h3 {
+  font-size: 1.35rem;
+  margin: 0 0 4px;
+}
+
+.shadowcore-service-card__content {
+  background: var(--bg-surface);
+  padding: 46px 30px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: border-color 0.35s ease, transform 0.35s var(--ease-luxury);
+}
+
+.shadowcore-service-card:hover .shadowcore-service-card__content {
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.shadowcore-service-card__content p {
+  margin: 0 0 22px;
+  font-size: 0.95rem;
+  color: var(--text-body);
+}
+
+.shadowcore-service-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.shadowcore-service-card__call {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--gold);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.shadowcore-service-card__call svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.shadowcore-service-card__call:hover {
+  background: var(--gold);
+  color: #000000;
+}
+
+/* ==========================================================================
+   GALLERY GRID & PHOTOSWIPE-STYLE ZOOM LIGHTBOX (.shadowcore-gallery)
+   ========================================================================== */
+.shadowcore-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.shadowcore-gallery-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  background: var(--bg-surface);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: zoom-in;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.shadowcore-gallery-item__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  width: 100%;
+  background: #0d0d10;
+}
+
+.shadowcore-gallery-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 100%;
+  transition: transform 0.4s var(--ease-luxury), filter 0.35s ease;
+}
+
+.shadowcore-gallery-item:hover .shadowcore-gallery-item__media img {
+  transform: scale(1.05);
+}
+
+.shadowcore-gallery-item__caption {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.78);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.shadowcore-gallery-item__caption span {
+  font-weight: 600;
+}
+
+/* Lightbox Dialog */
+.kk-lightbox {
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.95);
+  color: var(--white);
+  z-index: 3000;
+}
+
+.kk-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.94);
+}
+
+.kk-lightbox__shell {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  height: 100%;
+  padding: 18px 24px;
+}
+
+.kk-lightbox__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.kk-lightbox__counter {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.kk-lightbox__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kk-lightbox__icon-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--white);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.kk-lightbox__icon-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.kk-lightbox__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.kk-lightbox__img {
+  max-width: min(92dvw, 1120px);
+  max-height: 74dvh;
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: transform 0.32s var(--ease-luxury);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+.kk-lightbox__img.is-zoomed {
+  transform: scale(1.75);
+  cursor: zoom-out;
+}
+
+.kk-lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.68);
+  color: var(--white);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  z-index: 4;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.kk-lightbox__nav:hover {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.18);
+}
+
+.kk-lightbox__nav--prev { left: 12px; }
+.kk-lightbox__nav--next { right: 12px; }
+
+.kk-lightbox__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.kk-lightbox__caption {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================================
+   PRICING / FLEET BLOCKS (.view-id-limuziny & table.limuziny — 1:1 luxlimo.sk)
+   ========================================================================== */
+.limo-pricing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  margin-bottom: 64px;
+}
+
+.limo-pricing-card {
+  background: rgba(23, 23, 27, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 32px;
+}
+
+.limo-pricing-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.limo-pricing-card__header h2,
+.limo-pricing-card__header h3 {
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  margin: 0;
+}
+
+.limo-pricing-card__photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin-bottom: 22px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: #0a0a0d;
+}
+
+.limo-pricing-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 56%;
+}
+
+.limuziny-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 22px;
+}
+
+table.limuziny {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  min-width: 280px;
+}
+
+table.limuziny th,
+table.limuziny td {
+  border: 1px solid var(--gold);
+  padding: 13px 10px;
+}
+
+table.limuziny th {
+  background: #1c1c21;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+table.limuziny td {
+  background: #000000;
+  color: var(--gold-light);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.limo-pricing-card__perks {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.limo-pricing-card__perks li::before {
+  content: '◆ ';
+  color: var(--gold);
+}
+
+.limo-pricing-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   FORMS, CUSTOM .ashade-select DROPDOWNS & GOLD DATE/TIME PICKER
+   ========================================================================== */
+.ashade-form-section {
+  margin-top: 24px;
+}
+
+.ashade-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 28px;
+}
+
+.ashade-form-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 18px;
+}
+
+.ashade-form-grid--3 .ashade-input {
+  padding: 12px 12px;
+  font-size: 14px;
+}
+
+.ashade-field {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.ashade-field--full {
+  grid-column: 1 / -1;
+}
+
+.ashade-label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.ashade-label .req {
+  color: #e04545;
+  margin-left: 3px;
+}
+
+.ashade-input,
+.ashade-textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 2px solid var(--gold);
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.ashade-textarea {
+  min-height: 175px;
+  resize: vertical;
+}
+
+.ashade-input::placeholder,
+.ashade-textarea::placeholder {
+  color: #808080;
+}
+
+.ashade-input:hover,
+.ashade-input:focus,
+.ashade-textarea:hover,
+.ashade-textarea:focus {
+  border-color: var(--white);
+  background: rgba(0, 0, 0, 0.65);
+  outline: none;
+}
+
+/* Custom Ashade Dropdown (.ashade-select) */
+.ashade-select-wrap {
+  position: relative;
+}
+
+.ashade-select-native {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+
+.ashade-select-trigger {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 2px solid var(--gold);
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-body);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.ashade-select-trigger:hover,
+.ashade-select-wrap.is-open .ashade-select-trigger {
+  border-color: var(--white);
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.ashade-select-trigger svg {
+  width: 18px;
+  height: 18px;
+  stroke: rgba(255, 255, 255, 0.75);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.ashade-select-wrap.is-open .ashade-select-trigger svg {
+  transform: rotate(180deg);
+}
+
+.ashade-select-list {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 0;
+  right: 0;
+  z-index: 90;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: #000000;
+  border: 2px solid var(--white);
+  max-height: 250px;
+  overflow-y: auto;
+  display: none;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+}
+
+.ashade-select-wrap.is-open .ashade-select-list {
+  display: block;
+}
+
+.ashade-select-option {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ashade-select-option:last-child {
+  border-bottom: 0;
+}
+
+.ashade-select-option:hover,
+.ashade-select-option.is-selected {
+  background: rgba(212, 175, 55, 0.18);
+  color: var(--white);
+}
+
+/* Custom Dark & Gold Date-Time Picker Popover (xdsoft-inspired) */
+.kk-dtp-wrap {
+  position: relative;
+}
+
+.kk-dtp-popover {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 95;
+  width: min(340px, 90dvw);
+  background: #0f0f13;
+  border: 2px solid var(--gold);
+  padding: 14px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.9);
+  display: none;
+}
+
+.kk-dtp-wrap.is-open .kk-dtp-popover {
+  display: block;
+}
+
+.kk-dtp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.kk-dtp-month {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.kk-dtp-nav-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.kk-dtp-nav-btn:hover {
+  background: var(--gold);
+  color: #000;
+}
+
+.kk-dtp-weekdays,
+.kk-dtp-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.kk-dtp-weekdays span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  padding-bottom: 4px;
+}
+
+.kk-dtp-day {
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #17171b;
+  color: var(--white);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.kk-dtp-day:hover,
+.kk-dtp-day.is-selected {
+  background: var(--gold);
+  color: #000000;
+  font-weight: 700;
+  border-color: var(--gold);
+}
+
+.kk-dtp-day:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.kk-dtp-times-label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.kk-dtp-times {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  max-height: 116px;
+  overflow-y: auto;
+}
+
+.kk-dtp-time {
+  padding: 6px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #17171b;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.kk-dtp-time:hover,
+.kk-dtp-time.is-selected {
+  background: var(--gold);
+  color: #000;
+  font-weight: 700;
+  border-color: var(--gold);
+}
+
+/* Custom Gold Checkbox */
+.ashade-checkbox-label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-body);
+  user-select: none;
+}
+
+.ashade-checkbox {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--gold);
+  background: transparent;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ashade-checkbox::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  background: #000000;
+  transform: scale(0);
+  transition: transform 0.18s ease;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.ashade-checkbox:checked {
+  background: var(--gold);
+}
+
+.ashade-checkbox:checked::before {
+  transform: scale(1);
+}
+
+.ashade-checkbox-label a {
+  color: var(--gold-light);
+  text-decoration: underline;
+}
+
+.ashade-form-feedback {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--gold);
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--white);
+  font-size: 0.92rem;
+  display: none;
+}
+
+.ashade-form-feedback.is-visible {
+  display: block;
+}
+
+/* ==========================================================================
+   CONTACT SPLIT (33% Details Left w/ Circular White Icons / 66% Form Right)
+   ========================================================================== */
+.ashade-contact-split {
+  display: grid;
+  grid-template-columns: 1fr 1.85fr;
+  gap: 52px;
+  align-items: start;
+}
+
+.ashade-contact-list {
+  list-style: none;
+  margin: 26px 0 30px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ashade-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ashade-contact-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--white);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.ashade-contact-item:hover .ashade-contact-icon {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.ashade-contact-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.ashade-contact-text {
+  font-size: 0.95rem;
+  color: var(--text-body);
+  line-height: 1.45;
+}
+
+.ashade-contact-text strong {
+  display: block;
+  color: var(--white);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ashade-contact-text a {
+  color: var(--text-body);
+}
+
+.ashade-contact-text a:hover {
+  color: var(--gold-light);
+}
+
+/* ==========================================================================
+   STICKY BOTTOM-RIGHT WHITE CONTACT BAR (.contactBox.sticky2 — 1:1 luxlimo.sk)
+   ========================================================================== */
+.contactBox.sticky2 {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  background: #ffffff;
+  color: #000000;
+  height: 56px;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  box-shadow: 0 -6px 26px rgba(0, 0, 0, 0.48);
+}
+
+.contactBox__reserve {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.contactBox__reserve:hover {
+  color: #8f7219;
+}
+
+.contactBox__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  color: #000000;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contactBox__phone:hover {
+  color: #8f7219;
+}
+
+.contactBox__phone svg {
+  width: 18px;
+  height: 18px;
+  fill: #000000;
+}
+
+/* ==========================================================================
+   FLOATING LANGUAGE SWITCHER (SK Default + EN — .gt_float_switcher style)
+   ========================================================================== */
+.kk-lang-switcher {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1100;
+  font-family: var(--font-heading);
+}
+
+.kk-lang-switcher__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  background: #ffffff;
+  color: #111111;
+  border: 0;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.kk-lang-switcher__chevron {
+  font-size: 11px;
+  transition: transform 0.25s ease;
+}
+
+.kk-lang-switcher.is-open .kk-lang-switcher__chevron {
+  transform: rotate(180deg);
+}
+
+.kk-lang-switcher__menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 4px);
+  min-width: 146px;
+  background: #ffffff;
+  border-radius: 2px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  display: none;
+}
+
+.kk-lang-switcher.is-open .kk-lang-switcher__menu {
+  display: block;
+}
+
+.kk-lang-switcher__menu a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  color: #111111;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.kk-lang-switcher__menu a:hover,
+.kk-lang-switcher__menu a.is-current {
+  background: #f2ead2;
+  color: #000000;
+}
+
+.kk-flag {
+  width: 20px;
+  height: 14px;
+  display: inline-block;
+  border-radius: 1px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SEO KEYWORD & REGIONAL HUB SECTIONS (Clean Black & Gold Luxury Styling)
+   ========================================================================== */
+.kk-seo-hub {
+  margin-top: 72px;
+  padding-top: 44px;
+  border-top: 1px solid var(--hairline);
+}
+
+.kk-seo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.kk-seo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.82rem;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.kk-seo-pill:hover {
+  border-color: var(--gold);
+  color: var(--white);
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.kk-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+  color: var(--text-muted);
+}
+
+.kk-breadcrumbs a {
+  color: var(--gold-light);
+}
+
+.kk-breadcrumbs a:hover {
+  color: var(--white);
+}
+
+.kk-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.kk-faq-item {
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 18px 22px;
+}
+
+.kk-faq-item summary {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--white);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.kk-faq-item summary:hover {
+  color: var(--gold-light);
+}
+
+.kk-faq-item p {
+  margin: 12px 0 0;
+  font-size: 0.94rem;
+}
+
+.kk-home-funnel-banner {
+  margin: 40px 0;
+  padding: 28px 30px;
+  background: linear-gradient(135deg, rgba(23, 23, 27, 0.95), rgba(40, 35, 16, 0.65));
+  border: 2px solid var(--gold);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* ==========================================================================
+   SCROLL-REVEAL & CUSTOM MAGNETIC CURSOR (.ashade-cursor)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .ashade-reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.65s var(--ease-luxury), transform 0.65s var(--ease-luxury);
+  }
+  .ashade-reveal.is-inview {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ashade-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  margin-top: -16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+}
+
+.ashade-cursor.is-active {
+  opacity: 1;
+}
+
+.ashade-cursor.is-hover {
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  margin-top: -30px;
+  border: 1px solid #ffffff;
+  background: rgba(212, 175, 55, 0.08);
+  box-shadow: 0 0 22px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 1200px), (hover: none), (pointer: coarse) {
+  .ashade-cursor {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE & MOBILE BREAKPOINTS (1:1 Match with Mobile luxlimo.sk)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  :root {
+    --header-pad-x: 28px;
+    --header-pad-y: 24px;
+  }
+
+  .ashade-nav__list,
+  .ashade-header-call {
+    display: none;
+  }
+
+  .ashade-mobile-menu-button {
+    display: inline-flex;
+  }
+
+  .ashade-content-wrap {
+    padding: 130px 44px 115px 96px;
+  }
+
+  .ashade-page-title-wrap {
+    left: 42px;
+  }
+
+  .ashade-back-wrap {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-pad-x: 20px;
+    --header-pad-y: 20px;
+  }
+
+  .ashade-logo img {
+    width: 125px;
+    height: 56px;
+  }
+
+  /* Homepage Mobile Vertical Rails (exact luxlimo.sk 390x844 layout) */
+  .ashade-home-rail--left {
+    left: 30%;
+  }
+
+  .ashade-home-rail--right {
+    left: 72%;
+  }
+
+  .ashade-home-link__eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.11em;
+  }
+
+  .ashade-home-link__title {
+    font-size: 2.15rem;
+  }
+
+  .ashade-home-h1 {
+    display: none;
+  }
+
+  .ashade-home-cta-bar {
+    right: 14px;
+    bottom: 92px;
+    gap: 8px;
+  }
+
+  .ashade-home-cta-bar .ashade-btn {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    gap: 6px;
+  }
+
+  .ashade-slider-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  body.is-home .ashade-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 12px 16px 18px;
+  }
+
+  .ashade-socials {
+    padding-left: 0;
+    justify-content: center;
+  }
+
+  /* Subpages Mobile Layout: hide left rotated rail, show centered horizontal title */
+  .ashade-page-title-wrap {
+    display: none;
+  }
+
+  .ashade-mobile-title-wrap {
+    display: block;
+  }
+
+  .ashade-content-wrap {
+    padding: 122px 20px 132px;
+  }
+
+  /* 1-column service cards on mobile (80x80 circular thumb + title beside it) */
+  .shadowcore-service-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .shadowcore-service-card__head {
+    padding-left: 16px;
+    gap: 14px;
+    margin-bottom: -18px;
+  }
+
+  .shadowcore-service-card__image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .shadowcore-service-card__content {
+    padding: 36px 20px 22px;
+  }
+
+  /* 1-column gallery stack on mobile */
+  .shadowcore-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  /* Pricing & Forms on mobile */
+  .limo-pricing-card {
+    padding: 20px 16px;
+  }
+
+  table.limuziny th,
+  table.limuziny td {
+    padding: 10px 6px;
+    font-size: 11px;
+  }
+
+  .limo-pricing-card__actions {
+    flex-direction: column;
+  }
+
+  .limo-pricing-card__actions .ashade-btn {
+    width: 100%;
+  }
+
+  .ashade-form-grid,
+  .ashade-form-grid--3,
+  .ashade-contact-split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* Full-width 55px white bottom contact bar on mobile subpages (1:1 luxlimo.sk) */
+  .contactBox.sticky2 {
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 55px;
+    padding: 0 18px;
+    gap: 12px;
+  }
+
+  .contactBox__reserve {
+    font-size: 15px;
+  }
+
+  .contactBox__phone {
+    font-size: 14px;
+  }
+
+  /* Place floating SK/EN switcher neatly above the 55px mobile sticky bar on subpages */
+  body:not(.is-home) .kk-lang-switcher {
+    bottom: 66px;
+    left: 16px;
+  }
+
+  body.is-home .kk-lang-switcher {
+    bottom: 92px;
+    left: 14px;
+  }
+
+  .kk-lang-switcher__btn {
+    height: 40px;
+    padding: 0 11px;
+    font-size: 14px;
+  }
+
+  .ashade-footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px 84px;
+  }
+}

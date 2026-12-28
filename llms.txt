@@ -1,0 +1,27 @@
+# KK LIMO — Rudolf Nemec (Prenájom luxusnej limuzíny Kežmarok, Poprad, Vysoké Tatry a Slovensko)
+
+> Oficiálna webová prezentácia služby **KK LIMO** (prevádzkovateľ **Rudolf Nemec**, sídlo **Ivana Stodolu 2346/48, 060 01 Kežmarok**, telefón **+421 905 171 830**). Zabezpečujeme prenájom svadobných a párty stretch limuzín so šoférom a VIP prepravu po celom Slovensku. Cenník všetkých vozidiel: **Cena dohodou** / **Price by agreement**.
+
+## Základné kontaktné údaje
+- **Značka:** KK LIMO
+- **Kontaktná osoba / Prevádzkovateľ:** Rudolf Nemec
+- **Sídlo firmy:** Ivana Stodolu 2346/48, 060 01 Kežmarok, Slovenská republika
+- **Telefón & WhatsApp (24/7):** +421 905 171 830
+- **Cena:** Cena dohodou (individuálna ponuka podľa trasy, hodín a výzdoby)
+- **Jazyky webu:** Slovenčina (predvolený: https://ncore-org.github.io/kklimo/) a Angličtina (https://ncore-org.github.io/kklimo/en/)
+
+## Vozový park
+1. **Ford Excursion XXL Stretch Limo** — biela americká SUV stretch limuzína so svadobnou výzdobou.
+2. **Lincoln Town Car Stretch Limo** — biela klasická stretch limuzína s čiernou strechou, bielou koženou J-sedačkou, podsvieteným krištáľovým barom a LED stropom.
+3. **Lexus LS VIP & Svadobný Sedan** — čierny reprezentatívny sedan pre ženícha, VIP hostí a letiskové transfery.
+
+## Hlavné odkazy
+- Hlavná stránka (SK): https://ncore-org.github.io/kklimo/
+- Služby: https://ncore-org.github.io/kklimo/sluzby/
+- O nás: https://ncore-org.github.io/kklimo/o-nas/
+- Fotogaléria: https://ncore-org.github.io/kklimo/galeria/
+- Cenník (Cena dohodou): https://ncore-org.github.io/kklimo/cennik/
+- Rezervácia: https://ncore-org.github.io/kklimo/rezervacia/
+- Kontakt: https://ncore-org.github.io/kklimo/kontakt/
+- Mapa stránky (120 URL): https://ncore-org.github.io/kklimo/mapa-stranky/
+- English Homepage: https://ncore-org.github.io/kklimo/en/
