@@ -152,58 +152,19 @@
     closeMobileMenu();
   });
 
-  /* 5. Ken Burns Fullscreen Hero Slider with WCAG Pause/Play Control */
+  /* 5. Ken Burns Fullscreen Hero Slider (Always Auto-Start) */
   const kenburns = document.getElementById('ashade-kenburns');
   if (kenburns) {
     const slides = Array.from(kenburns.querySelectorAll('.ashade-kenburns__slide'));
-    const toggleBtn = document.getElementById('ashade-slider-toggle');
     let activeIdx = 0;
-    let isPaused = prefersReducedMotion;
-    let timerId = null;
 
-    function updateToggleButton() {
-      if (!toggleBtn) return;
-      const label = isPaused
-        ? (isEN ? 'Play background slideshow' : 'Spustiť prezentáciu pozadia')
-        : (isEN ? 'Pause background slideshow' : 'Pozastaviť prezentáciu pozadia');
-      toggleBtn.setAttribute('aria-label', label);
-      toggleBtn.setAttribute('title', label);
-      toggleBtn.innerHTML = isPaused
-        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>'
-        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
-      kenburns.classList.toggle('is-paused', isPaused);
+    if (slides.length > 1) {
+      window.setInterval(() => {
+        slides[activeIdx].classList.remove('is-active');
+        activeIdx = (activeIdx + 1) % slides.length;
+        slides[activeIdx].classList.add('is-active');
+      }, 4600);
     }
-
-    function nextSlide() {
-      if (slides.length < 2) return;
-      slides[activeIdx].classList.remove('is-active');
-      activeIdx = (activeIdx + 1) % slides.length;
-      slides[activeIdx].classList.add('is-active');
-    }
-
-    function startTimer() {
-      stopTimer();
-      if (!isPaused && slides.length > 1) {
-        timerId = window.setInterval(nextSlide, 4600);
-      }
-    }
-
-    function stopTimer() {
-      if (timerId) {
-        clearInterval(timerId);
-        timerId = null;
-      }
-    }
-
-    toggleBtn?.addEventListener('click', () => {
-      isPaused = !isPaused;
-      updateToggleButton();
-      if (isPaused) stopTimer();
-      else startTimer();
-    });
-
-    updateToggleButton();
-    startTimer();
   }
 
   /* 6. Floating Language Switcher (.kk-lang-switcher) */

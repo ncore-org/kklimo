@@ -795,8 +795,8 @@ function renderShell(page) {
   <dialog class="ashade-mobile-menu" id="ashade-mobile-menu" aria-label="${isEN ? 'Mobile navigation' : 'Mobilná navigácia'}">
     <div class="ashade-mobile-menu__inner">
       <div class="ashade-mobile-menu__top">
-        <a href="${homeHref}">
-          <img src="${root}assets/img/kklimo-logo-gold.svg" alt="KK LIMO" width="125" height="56">
+        <a href="${homeHref}" class="ashade-mobile-menu__logo" aria-label="KK LIMO — Rudolf Nemec">
+          <img src="${root}assets/img/kklimo-logo-gold.svg" alt="KK LIMO — Rudolf Nemec Kežmarok" width="132" height="58">
         </a>
         <button type="button" class="ashade-mobile-menu__close" id="ashade-mobile-close" aria-label="${isEN ? 'Close menu' : 'Zavrieť menu'}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -946,7 +946,6 @@ function buildHomePage(lang) {
         ${PHONE_SVG}
         <span>${isEN ? 'Call' : 'Zavolať'}: ${BRAND.phoneCompact}</span>
       </a>
-      <button type="button" class="ashade-slider-toggle" id="ashade-slider-toggle" aria-label="${isEN ? 'Pause background slideshow' : 'Pozastaviť prezentáciu pozadia'}"></button>
     </div>
   </main>
 
